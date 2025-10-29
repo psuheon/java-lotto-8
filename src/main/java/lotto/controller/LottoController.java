@@ -6,6 +6,7 @@ import lotto.parser.BonusNumberParser;
 import lotto.parser.MoneyParser;
 import lotto.parser.NumbersParser;
 import lotto.view.InputView;
+import lotto.view.OutputView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,6 +14,8 @@ import java.util.List;
 public class LottoController {
     public void start() {
         Customer customer = new Customer(setMoney());
+        customer.buyLotto();
+        OutputView.printDrawedLottoList(customer);
         Lotto winningLotto = setWinningLotto();
         int bonusNumber = setBonusNumber();
 

@@ -12,6 +12,11 @@ public class Customer {
         this.payedMoney = money;
     }
 
+    public void buyLotto() {
+        int amount = this.payedMoney / 1000;
 
-
+        for(int i = 0; i < amount; i++) {
+            drawedLotto.add(LottoMachine.generateLotto());
+        }
+    }
 }
