@@ -26,8 +26,12 @@ public class LottoMachine {
 
         if (prize == FOURTH) totalPrize += 50000;
 
-        if (prize == FIFTH) totalPrize += 4000;
+        if (prize == FIFTH) totalPrize += 5000;
 
         prizeOfLotto.add(prize);
+    }
+
+    public static double calculateProfit(int payedMoney) {
+        return (double)totalPrize / payedMoney * 100.0;
     }
 }

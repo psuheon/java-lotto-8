@@ -2,6 +2,7 @@ package lotto;
 
 import lotto.model.Prize;
 
+import java.util.Collections;
 import java.util.List;
 
 import static lotto.model.Prize.*;
@@ -18,8 +19,18 @@ public class Lotto {
         if (numbers.size() != 6) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
+        for (int i = 1; i < 46; i++) {
+            if(Collections.frequency(numbers, i) > 1) {
+                throw new IllegalArgumentException("[ERROR] 로또 번호는 중복되지 않아야 합니다.");
+            }
+        }
     }
 
+    public void checkBonusNumber(int bonusNumber) {
+        if(this.numbers.contains(bonusNumber)) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 로또 번호와 중복되지 않아야 합니다.");
+        }
+    }
     public void printLottoNumbers() {
         System.out.println(this.numbers);
     }

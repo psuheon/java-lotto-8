@@ -19,9 +19,10 @@ public class LottoController {
         OutputView.printDrawedLottoList(customer);
 
         Lotto winningLotto = setWinningLotto();
-        int bonusNumber = setBonusNumber();
+        int bonusNumber = setBonusNumber(winningLotto);
         compareLotto(customer, winningLotto, bonusNumber);
         OutputView.printLottoResult();
+        OutputView.printProfit(LottoMachine.calculateProfit(customer.payedMoney));
     }
 
     public int setMoney() {
@@ -53,11 +54,13 @@ public class LottoController {
         }
     }
 
-    public int setBonusNumber() {
+    public int setBonusNumber(Lotto winningLotto) {
         while (true) {
             String bonusNumberInput = InputView.getBonusNumber();
             try {
-                return BonusNumberParser.parse(bonusNumberInput);
+                int bonusNumber = BonusNumberParser.parse(bonusNumberInput);
+                winningLotto.checkBonusNumber(bonusNumber);
+                return bonusNumber;
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
