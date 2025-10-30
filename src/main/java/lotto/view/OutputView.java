@@ -11,6 +11,5 @@ public class OutputView {
         for(Lotto lotto : customer.drawedLotto) {
             lotto.printLottoNumbers();
         }
-        System.out.println();
     }
 }

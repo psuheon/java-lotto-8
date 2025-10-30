@@ -2,6 +2,7 @@ package lotto.controller;
 
 import lotto.Lotto;
 import lotto.model.Customer;
+import lotto.model.LottoMachine;
 import lotto.parser.BonusNumberParser;
 import lotto.parser.MoneyParser;
 import lotto.parser.NumbersParser;
@@ -16,9 +17,10 @@ public class LottoController {
         Customer customer = new Customer(setMoney());
         customer.buyLotto();
         OutputView.printDrawedLottoList(customer);
+
         Lotto winningLotto = setWinningLotto();
         int bonusNumber = setBonusNumber();
-
+        compareLotto(customer, winningLotto, bonusNumber);
     }
 
     public int setMoney() {
@@ -60,4 +62,11 @@ public class LottoController {
             }
         }
     }
+
+    public void compareLotto(Customer customer, Lotto winningLotto, int bonusNumber) {
+        for(Lotto lotto : customer.drawedLotto) {
+            LottoMachine.updateStatistics(winningLotto.compare(lotto, bonusNumber));
+        }
+    }
 }
+

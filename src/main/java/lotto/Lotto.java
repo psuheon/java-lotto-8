@@ -1,6 +1,10 @@
 package lotto;
 
+import lotto.model.Prize;
+
 import java.util.List;
+
+import static lotto.model.Prize.*;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -18,5 +22,22 @@ public class Lotto {
 
     public void printLottoNumbers() {
         System.out.println(this.numbers);
+    }
+
+    public Prize compare(Lotto otherLotto, int bonusNumber) {
+        long count = this.numbers.stream()
+                                .filter(otherLotto.numbers::contains)
+                                .count();
+
+        if(otherLotto.numbers.contains(bonusNumber))
+            count += 0.5;
+
+        if(count == 6) return FIRST;
+        if(count == 5.5) return SECOND;
+        if(count == 5) return THIRD;
+        if(count == 4) return FOURTH;
+        if(count == 3) return FIFTH;
+
+        return FAIL;
     }
 }
