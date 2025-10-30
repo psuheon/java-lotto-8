@@ -21,6 +21,7 @@ public class LottoController {
         Lotto winningLotto = setWinningLotto();
         int bonusNumber = setBonusNumber();
         compareLotto(customer, winningLotto, bonusNumber);
+        OutputView.printLottoResult();
     }
 
     public int setMoney() {

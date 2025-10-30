@@ -29,11 +29,11 @@ public class Lotto {
                                 .filter(otherLotto.numbers::contains)
                                 .count();
 
-        if(otherLotto.numbers.contains(bonusNumber))
-            count += 0.5;
+        if(count == 5 && otherLotto.numbers.contains(bonusNumber))
+            count = 7;
 
         if(count == 6) return FIRST;
-        if(count == 5.5) return SECOND;
+        if(count == 7) return SECOND;
         if(count == 5) return THIRD;
         if(count == 4) return FOURTH;
         if(count == 3) return FIFTH;
